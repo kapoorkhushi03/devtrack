@@ -1,0 +1,323 @@
+{
+  "info": {
+    "_postman_id": "7d811d0f-6df1-4a6f-90df-devtrack2026",
+    "name": "DevTrack API",
+    "description": "Postman requests for the DevTrack Django issue-tracking assignment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Reporters",
+      "item": [
+        {
+          "name": "Create reporter - success",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"name\": \"Ada Lovelace\",\n  \"email\": \"ada@example.com\",\n  \"team\": \"backend\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/reporters/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reporters", ""]
+            },
+            "description": "Creates a reporter. Expected status: 201 Created."
+          },
+          "response": []
+        },
+        {
+          "name": "Create reporter - invalid email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 2,\n  \"name\": \"Grace Hopper\",\n  \"email\": \"not-an-email\",\n  \"team\": \"devops\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/reporters/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reporters", ""]
+            },
+            "description": "Expected status 400 with {\"error\": \"Invalid email\"}."
+          },
+          "response": []
+        },
+        {
+          "name": "Get all reporters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reporters/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reporters", ""]
+            },
+            "description": "Returns all stored reporters. Expected status: 200 OK."
+          },
+          "response": []
+        },
+        {
+          "name": "Get reporter by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reporters/?id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reporters", ""],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Returns reporter 1. Expected status: 200 OK."
+          },
+          "response": []
+        },
+        {
+          "name": "Get reporter - not found",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reporters/?id=999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reporters", ""],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "999"
+                }
+              ]
+            },
+            "description": "Expected status 404 with {\"error\": \"Reporter not found\"}."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Issues",
+      "item": [
+        {
+          "name": "Create critical issue - success",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"title\": \"Login button not working on mobile\",\n  \"description\": \"Users on iOS 17 cannot tap the login button\",\n  \"status\": \"open\",\n  \"priority\": \"critical\",\n  \"reporter_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/issues/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "issues", ""]
+            },
+            "description": "Uses CriticalIssue. Expected status: 201 Created and an [URGENT] message."
+          },
+          "response": []
+        },
+        {
+          "name": "Create low-priority issue",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 2,\n  \"title\": \"Update README screenshots\",\n  \"description\": \"Add successful and failing Postman request evidence\",\n  \"status\": \"open\",\n  \"priority\": \"low\",\n  \"reporter_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/issues/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "issues", ""]
+            },
+            "description": "Uses LowPriorityIssue. Expected status: 201 Created."
+          },
+          "response": []
+        },
+        {
+          "name": "Create medium-priority issue",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 3,\n  \"title\": \"Add filtering tests\",\n  \"description\": \"Cover the status query parameter\",\n  \"status\": \"in_progress\",\n  \"priority\": \"medium\",\n  \"reporter_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/issues/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "issues", ""]
+            },
+            "description": "Uses the base Issue class. Expected status: 201 Created."
+          },
+          "response": []
+        },
+        {
+          "name": "Create issue - empty title failure",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 4,\n  \"title\": \"\",\n  \"description\": \"This request should fail validation\",\n  \"status\": \"open\",\n  \"priority\": \"high\",\n  \"reporter_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/issues/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "issues", ""]
+            },
+            "description": "Expected status 400 with {\"error\": \"Title cannot be empty\"}."
+          },
+          "response": []
+        },
+        {
+          "name": "Get all issues",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/issues/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "issues", ""]
+            },
+            "description": "Returns all stored issues. Expected status: 200 OK."
+          },
+          "response": []
+        },
+        {
+          "name": "Get issue by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/issues/?id=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "issues", ""],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Returns issue 1. Expected status: 200 OK."
+          },
+          "response": []
+        },
+        {
+          "name": "Get issue - not found",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/issues/?id=999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "issues", ""],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "999"
+                }
+              ]
+            },
+            "description": "Expected status 404 with {\"error\": \"Issue not found\"}."
+          },
+          "response": []
+        },
+        {
+          "name": "Filter issues by status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/issues/?status=open",
+              "host": ["{{base_url}}"],
+              "path": ["api", "issues", ""],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "open"
+                }
+              ]
+            },
+            "description": "Returns only issues whose status is open. Expected status: 200 OK."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
